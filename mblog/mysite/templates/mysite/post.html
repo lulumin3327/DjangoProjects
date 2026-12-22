@@ -1,0 +1,46 @@
+
+{% extends "mysite/base.html" %}
+
+{% block title %}{{ post.title }} | My Blog{% endblock %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+
+        <div class="col-lg-9">
+
+            <!-- 返回首頁 -->
+            <a href="{% url 'mysite:index' %}"
+               class="btn btn-outline-secondary mb-4">
+                ← 返回首頁
+            </a>
+
+            <!-- 文章內容 -->
+            <article class="card shadow-sm">
+                <div class="card-body p-4">
+
+                    <h1 class="card-title mb-3">
+                        {{ post.title }}
+                    </h1>
+
+                    <p class="text-muted">
+                        發布日期：
+                        {{ post.pub_date|date:"Y年m月d日 H:i" }}
+                    </p>
+
+                    <hr>
+
+                    <div class="article-content">
+                        {{ post.body|linebreaks }}
+                    </div>
+
+                </div>
+            </article>
+
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}
