@@ -1,5 +1,6 @@
 
 {% extends "mysite/base.html" %}
+{% load markdown_extras %}
 
 {% block title %}{{ post.title }} | My Blog{% endblock %}
 
@@ -8,34 +9,39 @@
 <div class="container mt-5">
     <div class="row justify-content-center">
 
-        <div class="col-lg-9">
+        <div class="col-lg-9 col-xl-8">
 
-            <!-- 返回首頁 -->
-            <a href="{% url 'mysite:index' %}"
-               class="btn btn-outline-secondary mb-4">
-                ← 返回首頁
-            </a>
+            <article class="article-detail">
 
-            <!-- 文章內容 -->
-            <article class="card shadow-sm">
-                <div class="card-body p-4">
+                <!-- Article Header -->
+                <header class="article-header mb-4">
 
-                    <h1 class="card-title mb-3">
+                    <a href="{% url 'mysite:index' %}" class="back-link">
+                        ← 返回首頁
+                    </a>
+
+                    <h1 class="article-title mt-4">
                         {{ post.title }}
                     </h1>
 
-                    <p class="text-muted">
-                        發布日期：
-                        {{ post.pub_date|date:"Y年m月d日 H:i" }}
+                    <p class="article-date">
+                        發布日期：{{ post.pub_date|date:"Y年m月d日" }}
                     </p>
 
-                    <hr>
+                </header>
 
-                    <div class="article-content">
-                        {{ post.body|linebreaks }}
-                    </div>
-
+                <!-- Article Content -->
+                <div class="article-content">
+                    {{ post.body|render_markdown }}
                 </div>
+
+                <!-- Article Footer -->
+                <div class="article-footer mt-5 pt-4">
+                    <a href="{% url 'mysite:index' %}" class="btn btn-outline-secondary">
+                        ← 返回文章列表
+                    </a>
+                </div>
+
             </article>
 
         </div>

@@ -1,0 +1,320 @@
+
+/* =========================
+   1. Global Settings
+========================= */
+
+:root {
+    --color-primary: #263746;
+    --color-accent: #b58b68;
+    --color-background: #f5f3ef;
+    --color-surface: #ffffff;
+    --color-text: #303840;
+    --color-muted: #899198;
+    --color-border: #e9e6e1;
+}
+
+body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.8;
+}
+
+/* =========================
+   2. Navigation
+========================= */
+
+.navbar {
+    background-color: var(--color-primary) !important;
+    padding: 16px 0;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+    color: #d9b99c !important;
+}
+
+/* =========================
+   3. Main Content
+========================= */
+
+main .container {
+    max-width: 1140px;
+}
+
+main h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+    margin-bottom: 2rem !important;
+}
+
+/* =========================
+   4. Article Cards
+========================= */
+
+main .card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+main .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 28px rgba(38, 55, 70, 0.08) !important;
+}
+
+main .card-body {
+    padding: 28px;
+}
+
+main .card-title {
+    font-size: 1.4rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+main .card-title a {
+    transition: color 0.2s ease;
+}
+
+main .card-title a:hover {
+    color: var(--color-accent) !important;
+}
+
+main .text-muted {
+    color: var(--color-muted) !important;
+}
+
+main .card-text {
+    color: #626b72;
+}
+
+/* =========================
+   5. Buttons
+========================= */
+
+.btn-primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    border-radius: 6px;
+    padding: 9px 20px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-primary:hover {
+    background-color: #3b5265;
+    border-color: #3b5265;
+}
+
+/* =========================
+   6. Sidebar
+========================= */
+
+main .card-header {
+    background-color: #f8f7f4;
+    border-bottom: 1px solid var(--color-border);
+    color: var(--color-primary);
+    font-weight: 700;
+    padding: 14px 20px;
+}
+
+main .col-lg-3 .card-body {
+    padding: 20px;
+}
+
+/* =========================
+   7. Empty State
+========================= */
+
+.alert-info {
+    background-color: #edf2f4;
+    border-color: #dce5e9;
+    color: var(--color-primary);
+    border-radius: 8px;
+}
+
+/* =========================
+   8. Footer
+========================= */
+
+footer {
+    background-color: var(--color-primary) !important;
+    margin-top: 80px !important;
+}
+
+footer p {
+    color: #d5dce1 !important;
+    font-size: 0.9rem;
+}
+
+/* =========================
+   9. Responsive Design
+========================= */
+
+@media (max-width: 991px) {
+    main .col-lg-3 {
+        margin-top: 24px;
+    }
+}
+
+@media (max-width: 576px) {
+    main .container {
+        margin-top: 2rem !important;
+    }
+
+    main h1 {
+        font-size: 1.7rem;
+    }
+
+    main .card-body {
+        padding: 20px;
+    }
+
+    main .card-title {
+        font-size: 1.2rem;
+    }
+}
+
+
+/* =========================
+   10. Article Detail Page
+========================= */
+
+.article-detail {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 48px;
+    box-shadow: 0 5px 20px rgba(38, 55, 70, 0.04);
+}
+
+.back-link {
+    color: var(--color-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+}
+
+.back-link:hover {
+    color: var(--color-accent);
+}
+
+.article-title {
+    color: var(--color-primary);
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.article-date {
+    color: var(--color-muted);
+    font-size: 0.9rem;
+    border-bottom: 1px solid var(--color-border);
+    padding-bottom: 24px;
+}
+
+.article-content {
+    color: #424b52;
+    font-size: 1.05rem;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4 {
+    color: var(--color-primary);
+    font-weight: 700;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.article-content p {
+    margin-bottom: 1.4rem;
+}
+
+.article-content a {
+    color: #52758c;
+    text-decoration: underline;
+}
+
+.article-content blockquote {
+    border-left: 4px solid var(--color-accent);
+    background-color: #f8f7f4;
+    padding: 16px 24px;
+    margin: 24px 0;
+    color: #68737b;
+}
+
+.article-content pre {
+    background-color: #263746;
+    color: #f5f3ef;
+    padding: 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 24px 0;
+}
+
+.article-content code {
+    font-family: Consolas, monospace;
+}
+
+.article-content :not(pre) > code {
+    background-color: #f0eeea;
+    color: #a05b48;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.article-content img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+}
+
+.article-content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 24px 0;
+}
+
+.article-content th,
+.article-content td {
+    border: 1px solid var(--color-border);
+    padding: 10px 14px;
+}
+
+.article-content th {
+    background-color: #f8f7f4;
+}
+
+.article-footer {
+    border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 576px) {
+    .article-detail {
+        padding: 24px 18px;
+    }
+
+    .article-title {
+        font-size: 1.7rem;
+    }
+
+    .article-content {
+        font-size: 1rem;
+    }
+}
